@@ -32,8 +32,12 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract project
-        run: unzip -o -q DriveCalc_fixed.zip
+            - name: Extract project
+        run: |
+          rm -rf DriveCalc
+          unzip -o -q DriveCalc_fixed.zip
+          cat DriveCalc/app/build.gradle
+      
 
       - name: Build APK
         working-directory: DriveCalc
